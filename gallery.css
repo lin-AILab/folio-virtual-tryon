@@ -291,23 +291,25 @@
  .ga-actions{margin-top:16px}
 }
 
-.ga-space .art-daylight, .ga-weekly .art-daylight{background-image:url("assets/wall/daylight.webp")}
-.ga-space .art-edit0, .ga-weekly .art-edit0{background-image:url("assets/wall/edit0.webp")}
-.ga-space .art-edit1, .ga-weekly .art-edit1{background-image:url("assets/wall/edit1.webp")}
-.ga-space .art-edit2, .ga-weekly .art-edit2{background-image:url("assets/wall/edit2.webp")}
-.ga-space .art-edit3, .ga-weekly .art-edit3{background-image:url("assets/wall/edit3.webp")}
-.ga-space .art-folio6p0, .ga-weekly .art-folio6p0{background-image:url("assets/wall/folio6p0.webp")}
-.ga-space .art-folio6p1, .ga-weekly .art-folio6p1{background-image:url("assets/wall/folio6p1.webp")}
-.ga-space .art-folio6p2, .ga-weekly .art-folio6p2{background-image:url("assets/wall/folio6p2.webp")}
-.ga-space .art-folio6p3, .ga-weekly .art-folio6p3{background-image:url("assets/wall/folio6p3.webp")}
-.ga-space .art-folio6p4, .ga-weekly .art-folio6p4{background-image:url("assets/wall/folio6p4.webp")}
-.ga-space .art-folio6p5, .ga-weekly .art-folio6p5{background-image:url("assets/wall/folio6p5.webp")}
-.ga-space .art-folio6p6, .ga-weekly .art-folio6p6{background-image:url("assets/wall/folio6p6.webp")}
-.ga-space .art-folio6p7, .ga-weekly .art-folio6p7{background-image:url("assets/wall/folio6p7.webp")}
-.ga-space .art-folio6p8, .ga-weekly .art-folio6p8{background-image:url("assets/wall/folio6p8.webp")}
-.ga-space .art-folio6p9, .ga-weekly .art-folio6p9{background-image:url("assets/wall/folio6p9.webp")}
-.ga-space .art-looks, .ga-weekly .art-looks{background-image:url("assets/wall/looks.webp")}
-.ga-space .art-muse, .ga-weekly .art-muse{background-image:url("assets/wall/muse.webp")}
-.ga-space .art-street, .ga-weekly .art-street{background-image:url("assets/wall/street.webp")}
-.ga-space .art-textures, .ga-weekly .art-textures{background-image:url("assets/wall/textures.webp")}
+:is(.ga-space,.ga-weekly,.vr-card,.vr-recs,.m-collection,.m-card,.cm-card,.portrait-crop) .art-daylight{background-image:url("assets/wall/daylight.webp")}
+:is(.ga-space,.ga-weekly,.vr-card,.vr-recs,.m-collection,.m-card,.cm-card,.portrait-crop) .art-edit0{background-image:url("assets/wall/edit0.webp")}
+:is(.ga-space,.ga-weekly,.vr-card,.vr-recs,.m-collection,.m-card,.cm-card,.portrait-crop) .art-edit1{background-image:url("assets/wall/edit1.webp")}
+:is(.ga-space,.ga-weekly,.vr-card,.vr-recs,.m-collection,.m-card,.cm-card,.portrait-crop) .art-edit2{background-image:url("assets/wall/edit2.webp")}
+:is(.ga-space,.ga-weekly,.vr-card,.vr-recs,.m-collection,.m-card,.cm-card,.portrait-crop) .art-edit3{background-image:url("assets/wall/edit3.webp")}
+:is(.ga-space,.ga-weekly,.vr-card,.vr-recs,.m-collection,.m-card,.cm-card,.portrait-crop) .art-folio6p0{background-image:url("assets/wall/folio6p0.webp")}
+:is(.ga-space,.ga-weekly,.vr-card,.vr-recs,.m-collection,.m-card,.cm-card,.portrait-crop) .art-folio6p1{background-image:url("assets/wall/folio6p1.webp")}
+:is(.ga-space,.ga-weekly,.vr-card,.vr-recs,.m-collection,.m-card,.cm-card,.portrait-crop) .art-folio6p2{background-image:url("assets/wall/folio6p2.webp")}
+:is(.ga-space,.ga-weekly,.vr-card,.vr-recs,.m-collection,.m-card,.cm-card,.portrait-crop) .art-folio6p3{background-image:url("assets/wall/folio6p3.webp")}
+:is(.ga-space,.ga-weekly,.vr-card,.vr-recs,.m-collection,.m-card,.cm-card,.portrait-crop) .art-folio6p4{background-image:url("assets/wall/folio6p4.webp")}
+:is(.ga-space,.ga-weekly,.vr-card,.vr-recs,.m-collection,.m-card,.cm-card,.portrait-crop) .art-folio6p5{background-image:url("assets/wall/folio6p5.webp")}
+:is(.ga-space,.ga-weekly,.vr-card,.vr-recs,.m-collection,.m-card,.cm-card,.portrait-crop) .art-folio6p6{background-image:url("assets/wall/folio6p6.webp")}
+:is(.ga-space,.ga-weekly,.vr-card,.vr-recs,.m-collection,.m-card,.cm-card,.portrait-crop) .art-folio6p7{background-image:url("assets/wall/folio6p7.webp")}
+:is(.ga-space,.ga-weekly,.vr-card,.vr-recs,.m-collection,.m-card,.cm-card,.portrait-crop) .art-folio6p8{background-image:url("assets/wall/folio6p8.webp")}
+:is(.ga-space,.ga-weekly,.vr-card,.vr-recs,.m-collection,.m-card,.cm-card,.portrait-crop) .art-folio6p9{background-image:url("assets/wall/folio6p9.webp")}
+:is(.ga-space,.ga-weekly,.vr-card,.vr-recs,.m-collection,.m-card,.cm-card,.portrait-crop) .art-looks{background-image:url("assets/wall/looks.webp")}
+:is(.ga-space,.ga-weekly,.vr-card,.vr-recs,.m-collection,.m-card,.cm-card,.portrait-crop) .art-muse{background-image:url("assets/wall/muse.webp")}
+:is(.ga-space,.ga-weekly,.vr-card,.vr-recs,.m-collection,.m-card,.cm-card,.portrait-crop) .art-street{background-image:url("assets/wall/street.webp")}
+:is(.ga-space,.ga-weekly,.vr-card,.vr-recs,.m-collection,.m-card,.cm-card,.portrait-crop) .art-textures{background-image:url("assets/wall/textures.webp")}
+.vr-card>span,.m-card .m-thumb,.cm-card .cm-photo{content-visibility:auto}
+
 .ga-below>section{content-visibility:auto;contain-intrinsic-size:auto 700px}
