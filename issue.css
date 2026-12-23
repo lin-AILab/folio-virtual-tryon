@@ -1,0 +1,42 @@
+/* Eye lines are relative to the original exposure so different crops can share one image. */
+.art-frame .issue-photo{top:0;transform:translate(-50%,clamp(calc(100cqh - 100%),calc(22cqh - var(--focusY)),0px))}
+.cm-story .art-frame .issue-photo,.ga-mini .art-frame .issue-photo{top:0;transform:translate(-50%,clamp(calc(100cqh - 100%),calc(22cqh - var(--focusY)),0px))}
+.portrait-crop .art-frame .issue-photo{top:0;transform:translate(-50%,calc(42cqh - var(--focusY)))}
+.issue-back{position:absolute;inset:-10%;display:block;filter:blur(25px) brightness(.8);opacity:.7}
+.art-frame.issue-full{background:#292825}
+.art-frame.issue-full>.issue-photo{width:min(100cqw,calc(100cqh * var(--ratio)));top:50%;transform:translate(-50%,-50%)}
+.cm-dialog:has(.issue-full){width:min(88vw,630px)}
+.cm-dialog .cm-photo:has(.issue-full){height:min(75dvh,1000px);aspect-ratio:auto}
+.cm-hero .cm-photo:has(.issue-full){height:min(77vh,820px);min-height:460px;aspect-ratio:auto}
+@media(max-width:720px){.cm-hero .cm-photo:has(.issue-full){height:min(72svh,155vw);min-height:340px}}
+
+/* Narrow full-body exposures pair a detail crop and the complete silhouette. */
+.cm-hero:has(.issue-single){justify-self:center;width:min(100%,clamp(340px,43vh,465px))}
+.cm-hero .cm-photo:has(.issue-single){height:auto;min-height:0;aspect-ratio:.5}
+.cm-hero:has(.art-issue12){width:min(100%,clamp(350px,52vh,530px))}
+.cm-hero .cm-photo:has(.art-issue12){aspect-ratio:.66}
+.cm-hero:has(.issue-wide){width:min(100%,clamp(360px,52vh,560px))}
+.cm-hero .cm-photo:has(.issue-wide){aspect-ratio:2/3}
+.cm-hero .cm-photo:has(.art-looks,.art-street){aspect-ratio:4/5}
+.cm-hero .cm-photo:has(.art-textures){aspect-ratio:1}
+.cm-hero .issue-full.issue-pair{background:var(--paper,#f8f7f4)}
+.cm-hero .issue-pair .issue-back{inset:0 calc(100cqh * var(--native-ratio) + 7px) 0 0;filter:none;opacity:1;container-type:size;overflow:hidden}
+.cm-hero .issue-pair>.issue-photo{right:0;left:auto;top:0;transform:none;height:100%;width:auto}
+.cm-hero .issue-single .issue-back{display:none}
+.cm-hero .issue-single{background:transparent}
+.cm-hero .issue-single>.issue-photo{width:max(100cqw,calc(100cqh * var(--ratio)))}
+.cm-hero:has(.issue-full) .cm-open,.cm-hero:has(.issue-full) .cm-switch{top:auto;bottom:var(--pad)}
+.cm-hero:has(.issue-pair) .cm-open{left:var(--pad);right:auto}
+.cm-hero:has(.issue-pair) .cm-switch{top:var(--pad);bottom:auto}
+.cm-hero:has(.issue-pair) .cm-point{left:calc(100% - 11.3cqh + (var(--x,50) - 50)*.23cqh)!important}
+.cm-hero:has(.issue-pair){container-type:inline-size;height:min(77vh,820px);min-height:460px}
+.cm-hero:has(.issue-pair) .cm-points{container-type:size}
+.cm-styles {mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent);padding-right:28px}
+.cm .cm-styles button:not(.btn){padding-inline:14px}
+@media(max-width:720px){
+ .cm-hero:has(.issue-pair),.cm-hero .cm-photo:has(.issue-pair){height:min(72svh,145vw);min-height:320px}
+ .cm-hero:has(.issue-single){align-self:center;width:min(100%,40svh)}
+ .cm-hero:has(.art-issue12){width:min(100%,55svh)}
+ .cm-hero:has(.issue-pair) .cm-point{width:32px;height:32px}
+ .cm-hero:has(.issue-pair:only-child) .cm-open{right:auto}
+}

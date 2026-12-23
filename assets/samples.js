@@ -1,0 +1,1 @@
+const sampleAtlas={"wardrobe":"assets/webp/wardrobe.webp","pieces":"assets/webp/pieces.webp"};
