@@ -188,16 +188,34 @@
   const count=ids.filter(n=>usable(findProduct(n))).length;
   return !count?'暂时无货':(count<ids.length?'可购 '+count+' 件 · ':'')+money(fits(ids))
  };
- let decoding,decoded=false;
- function prepareImages(){
-   if(!decoding){
-     for(const img of Object.values(assets))if(!img.src)img.src=issueAtlas[img.assetKey]||liveAtlas[img.assetKey];
-     decoding=Promise.all([...Object.values(assets),...artSheets].map(im=>im.decode())).then(()=>{decoded=true}).catch(err=>{decoding=null;throw err})
+ // Only the current outfit should be on the critical path to the mirror.
+ const decoded=new WeakSet(),loading=new WeakMap();
+ function loadSheet(img){
+   if(decoded.has(img))return;
+   if(!loading.has(img)){
+     if(img.assetKey){
+       img.fetchPriority='high';
+       if(!img.src)img.src=issueAtlas[img.assetKey]||liveAtlas[img.assetKey];
+     }
+     loading.set(img,img.decode().then(()=>decoded.add(img)).catch(err=>{
+       if(img.assetKey)img.removeAttribute('src');
+       throw err
+     }).finally(()=>loading.delete(img)));
    }
-   return decoding;
+   return loading.get(img)
  }
- // Warm the original sheets on intent, outside the entrance animation.
- const warm=e=>{if(!decoded&&e.target.closest?.('a[href^="#studio"]'))prepareImages().catch(()=>{})};
+ function currentSheets(ids){
+   if(PersonalModel.using(male(ids)))return [...artSheets];
+   const pair=PairFit.match(ids),sample=presetMatch(ids);
+   if(pair)return [pair.top,pair.bottom].map(t=>assets[t.look.studioPhoto[0]]);
+   if(sample)return [assets[sample.studioPhoto[0]]];
+   if(ids[0]>=40)return [assets.gent];
+   return ids[0]<28?[photo,legs]:[assets[fronts[ids[0]][0]]]
+ }
+ const warm=e=>{
+   if(e.target.closest?.('a[href="#studio"]')&&!FreeWear.get(outfit))
+     Promise.all(currentSheets(outfit).map(loadSheet)).catch(()=>{});
+ };
  document.addEventListener('pointerover',warm,{passive:true});
  document.addEventListener('focusin',warm);
  // Only item ids survive a route change. Preview pixels stay inside the open mirror.
@@ -454,6 +472,7 @@
       <div class="vr-looks">${entries.map((item,i)=>`<button data-restore="${i}" aria-pressed="${i===0}" aria-label="${i===0?'当前搭配':'恢复搭配 '+i}"><span><img src="${item.url}" alt=""></span><b>${i?cost(item.ids):'当前搭配'}</b></button>`).join('')}${entries.length<2?'<p>换一件单品，就能对比两套效果。</p>':''}</div>`
    }
    function compare(){
+     if(!ready)return;
      const items=recent().slice(0,2).reverse();
      if(items.length<2)return;
      dlg.classList.add('vr-trio');dlg.onchange=null;dlg.setAttribute('aria-label','对比两套搭配');
@@ -532,8 +551,34 @@
      all('[data-id]').forEach(btn=>btn.setAttribute('aria-pressed',outfit.includes(+btn.dataset.id)));
      all('[data-look]').forEach(btn=>btn.setAttribute('aria-pressed',outfit.join()===selectLook(+btn.dataset.look).join()));
    }
+   let request=0,redirectToEditor=sub==='adjust';
    function changeView(animate=true){
-     if(!ready)return;
+     const token=++request,mask=$('.vr-wait');
+     const sheets=currentSheets(outfit);
+     if(scene==='night'||scene==='lake')sheets.push(assets[scene]);
+     const missing=[...new Set(sheets)].filter(im=>!decoded.has(im));
+     function setReady(value){
+       ready=value;mask.hidden=value;
+       if(!value)all('[data-v=compare]').forEach(b=>b.disabled=true);
+       all('[data-v=save],[data-v=measure],[data-v=trio],[data-v=share],[data-v=layers]').forEach(b=>b.disabled=!value)
+     }
+     function paint(){
+       if(done||token!==request)return;
+       setReady(true);
+       drawCurrent(animate);
+       if(redirectToEditor){redirectToEditor=false;go('studio/profile/'+outfit.join('-'))}
+     }
+     if(!missing.length){paint();return}
+     setReady(false);
+     mask.innerHTML='<span>FOLIO</span>正在准备试衣镜';
+     Promise.all(missing.map(loadSheet)).then(paint).catch(err=>{
+       if(done||token!==request)return;
+       console.error(err);
+       setReady(false);
+       mask.innerHTML='<span>FOLIO</span>图片载入失败<button data-v="retry">重新加载</button>'
+     })
+   }
+   function drawCurrent(animate){
      surface.classList.remove('sweep');
      if(animate&&!motion.matches){
        const c=before.getContext('2d');c.clearRect(0,0,W,H);c.drawImage(canvas,0,0,W,H);
@@ -619,7 +664,18 @@
      if(scene==='custom')options.push(['custom','自选背景']);
      return options
    }
-   function trio(){
+   async function trio(){
+     const token=request,button=usersChoice('trio');
+     button.disabled=true;button.textContent='正在准备场景…';
+     try{
+       await Promise.all([assets.lake,assets.night].map(loadSheet))
+     }catch{
+       if(!done&&token===request)toast('场景图片加载失败，请重试');
+       return
+     }finally{
+       if(!done){button.disabled=!ready;displayScene()}
+     }
+     if(done||token!==request||dlg.open)return;
      dlg.onchange=null;
      const options=scenes(),count=options.length===4?'四':'三';
      dlg.classList.add('vr-trio');dlg.setAttribute('aria-label',count+'景对比');
@@ -734,7 +790,7 @@
        if(gender===!!+d.gender){refresh(false);return}
        zoom=1;displayZoom();replace(savedGender[+d.gender].slice());return
      }
-     if('scene' in d){scene=d.scene;displayScene();return}
+     if('scene' in d){scene=d.scene;displayScene();changeView(false);return}
      if('look' in d){replace(selectLook(+d.look));if(btn.closest('.vr-recs'))chooseTab(presetMatch(outfit)?5:-1);showResult();return}
      if('id' in d){
        const n=+d.id;replace(own()?FreeWear.choose(outfit,n,gender):pick(outfit,n));showResult();return
@@ -750,7 +806,7 @@
        case 'height':showDrawer(pane,sheet==='high'?'mid':'high');break;
        case 'resize':showDrawer(pane,({low:'mid',mid:'high',high:'low'})[sheet]);break;
        case 'filter':showDrawer(0,'high');input.focus({preventScroll:true});break;
-       case 'retry':window.location.reload();break;
+       case 'retry':changeView(false);break;
        case 'clear':chooseTab(-1);break;
        case 'layers':if(ready){btn.disabled=true;try{await window.layerPersonalFit(capture(canvas,true),outfit.slice())}finally{btn.disabled=false}}break;
        case 'share':if(ready){btn.disabled=true;try{await window.publishPersonalFit(capture(canvas,true),outfit.slice())}finally{btn.disabled=false}}break;
@@ -789,7 +845,7 @@
         if(window.FolioDemo){window.FolioExample();break}
         SceneLab.open(scene==='custom',()=>{
          if(done)return;
-         scene='custom';displayScene()
+         scene='custom';displayScene();changeView(false)
        });break;
        case 'trio':if(ready)trio();break;
        case 'saveTrio':if(ready)saveTrio();break;
@@ -807,23 +863,9 @@
      if(!drag)return;dx=e.clientX-drag.x;dy=e.clientY-drag.y;displayZoom()
    };
    viewport.onlostpointercapture=()=>{drag=null;viewport.classList.remove('panning')};
+   if(!FreeWear.get(outfit))Promise.all(currentSheets(outfit).map(loadSheet)).catch(()=>{});
    gridView();recommend();displayScene();displayZoom();showDrawer();
    if(returning)requestAnimationFrame(()=>grid.scrollTo(returning.left,returning.top));
-   usersChoice('save').disabled=usersChoice('trio').disabled=true;
-   function boot(){
-     if(done)return;
-     ready=true;refresh(false);$('.vr-wait').hidden=true;
-     usersChoice('save').disabled=usersChoice('measure').disabled=usersChoice('trio').disabled=false;
-     if(sub==='adjust')go('studio/profile/'+outfit.join('-'))
-   }
-   if(decoded)boot();
-   else{
-     refresh(false);
-     prepareImages().then(boot).catch(err=>{
-       console.error(err);
-       if(done)return;
-       $('.vr-wait').innerHTML='<span>FOLIO</span>模特载入失败<button data-v="retry">重新加载</button>'
-     })
-   }
+   refresh(false);
  }
 })();

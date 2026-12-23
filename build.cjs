@@ -25,7 +25,9 @@ function build({offline=false,root=path.join(__dirname,offline?'release':'dist')
  html=html.replace(/<link rel="stylesheet" href="([\w.\/-]+)">/g,(tag,file)=>{
     let css=read(file);
     if(!offline&&file==='gallery.css'){
-     css+='\n'+Object.entries(gallery).map(([key,url])=>'.ga-space .art-'+key+', .ga-weekly .art-'+key+'{background-image:url("'+url+'")}').join('\n');
+     const previews=':is(.ga-space,.ga-weekly,.vr-card,.vr-recs,.m-collection,.m-card,.cm-card,.portrait-crop)';
+     css+='\n'+Object.entries(gallery).map(([key,url])=>previews+' .art-'+key+'{background-image:url("'+url+'")}').join('\n');
+     css+='\n.vr-card>span,.m-card .m-thumb,.cm-card .cm-photo{content-visibility:auto}\n';
      css+='\n.ga-below>section{content-visibility:auto;contain-intrinsic-size:auto 700px}\n';
     }
     if(offline)return '<style>\n'+css+'\n</style>';
