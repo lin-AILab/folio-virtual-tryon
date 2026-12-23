@@ -8,6 +8,8 @@
 
 ## 第一次体验
 
+<a href="https://lin-ailab.github.io/folio-virtual-tryon/"><img src="docs/media/try-on.png" width="148" alt="扫码在手机上打开 FOLIO" align="right"></a>
+
 1. 进入[穿搭社区](https://lin-ailab.github.io/folio-virtual-tryon/#discover)，打开一张穿搭卡片，点「试这套」。
 2. 在试衣间切换男女模特、单品或整套搭配。点「三景对比」看影棚、湖畔和夜街。手机上可拖动面板把手。
 3. 想留下穿搭图，可直接下载。需要遮脸时先进「发布预览」，开启面部模糊并核对遮挡范围，再保存。
@@ -33,7 +35,10 @@
 
 ## 本机启动
 
-无需安装 npm 依赖。Windows 用户可双击「启动写实试衣间.cmd」或「打开AI服务配置.cmd」。也可使用命令行。
+使用 Node.js 22 或更高版本，无需安装 npm 依赖。
+
+- **Windows 双击启动**可选「启动写实试衣间.cmd」或「打开AI服务配置.cmd」。启动器会分配空闲端口，请使用自动打开的网页或窗口里显示的地址，并保持窗口开启。
+- **命令行启动**可按下面的步骤操作，默认端口为 4318。
 
 ```sh
 git clone https://github.com/lin-AILab/folio-virtual-tryon.git
@@ -48,8 +53,8 @@ node server.cjs
 ```sh
 npm test
 npm run build
-npm run preview
 npm run offline
+npm run preview
 ```
 
 `npm run build` 输出静态站到 `dist/`。可通过 [本机 4319 端口](http://127.0.0.1:4319/) 预览。托管时只发布 `dist/` 里的文件。`npm run offline` 另生成 `release/FOLIO-v12-offline.html`。[部署说明](docs/DEPLOY.md)

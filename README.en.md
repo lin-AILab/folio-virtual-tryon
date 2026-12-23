@@ -8,6 +8,8 @@ Pick a look from the curved gallery, change a piece, then compare the outfit in 
 
 ## Explore
 
+<a href="https://lin-ailab.github.io/folio-virtual-tryon/"><img src="docs/media/try-on.png" width="148" alt="Scan to open FOLIO on a phone" align="right"></a>
+
 - [Try a complete outfit](https://lin-ailab.github.io/folio-virtual-tryon/#studio/model/set301) or choose one from [Discover](https://lin-ailab.github.io/folio-virtual-tryon/#discover). Drag the bottom panel on mobile. Use 三景对比 to compare scenes.
 - For a personal preview, select 创建个人模特, choose an authorized full-length photo and enter six measurements in centimeters. Preview proportions and garment shapes are approximate.
 - To obscure your face, open the publishing preview, enable blur and check the result before saving. A direct studio download skips this step.
@@ -32,8 +34,8 @@ Requires Node.js 22 or newer. No npm install is needed. Open the [local studio](
 ```sh
 npm test
 npm run build
-npm run preview
 npm run offline
+npm run preview
 ```
 
 Serve only the files inside `dist/` as the public demo. Preview on [port 4319](http://127.0.0.1:4319/). The standalone artifact is `release/FOLIO-v12-offline.html`. See [deployment](docs/DEPLOY.md).
