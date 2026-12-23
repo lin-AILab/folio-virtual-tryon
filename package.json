@@ -1,0 +1,19 @@
+{
+  "name": "folio-virtual-tryon",
+  "version": "12.0.0",
+  "private": true,
+  "description": "FOLIO · Virtual try-on, outfit gallery and simulated storefront",
+  "license": "MIT",
+  "repository": "github:lin-AILab/folio-virtual-tryon",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node --test china-test.cjs providers-test.cjs registry-test.cjs server-test.cjs vault-test.cjs demo-test.cjs",
+    "build": "node build.cjs",
+    "offline": "node build.cjs --offline",
+    "preview": "node preview.cjs"
+  }
+}
+

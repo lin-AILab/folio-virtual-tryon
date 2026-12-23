@@ -1,0 +1,16 @@
+.folio-example{padding:0;border:none;color:var(--ink);background:var(--paper);border-radius:16px;width:min(94vw,92dvh,880px);max-height:94dvh;overscroll-behavior:contain}
+.folio-example::backdrop{background:#17100cb0;backdrop-filter:blur(6px)}
+.folio-example form{padding:clamp(15px,2.5vw,28px)}
+.folio-example h2{font-size:clamp(19px,2vw,28px)}
+.folio-example p{font-size:14px;color:var(--muted);margin:.5em 0 1.2em}
+.folio-example p.example-note{font-size:13px;margin:1.1em 0}
+.folio-example .btn{width:100%;border-radius:6px}
+.example-frames{display:flex;gap:12px;align-items:flex-end;justify-content:center}
+.example-frames button{min-width:0;flex:1;transition:flex .3s}
+.example-frames img{aspect-ratio:9/16;display:block;border-radius:7px;object-fit:contain;width:100%;max-height:48dvh;background:#ede8e2}
+.example-frames [aria-pressed=true]{color:var(--wine);font-weight:600}
+.example-frames [aria-pressed=true] img{outline:1.5px solid currentColor;outline-offset:2px}
+.example-frames span{display:block;font-size:13px;margin-top:8px}
+.example-frames.zoom-in button[aria-pressed=true]{flex:1.25}
+@media(max-width:600px){.example-frames{gap:8px}.example-frames.zoom-in button[aria-pressed=true]{flex:2.15}}
+

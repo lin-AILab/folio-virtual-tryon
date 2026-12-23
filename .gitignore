@@ -1,0 +1,21 @@
+# Local-only profile and user secrets
+.folio-private/
+private/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.dat
+*.log
+# Generated or local work
+.test-output/
+dist/
+release/
+node_modules/
+.wrangler/
+.DS_Store
+Thumbs.db
+*.zip
+*.mp4
+

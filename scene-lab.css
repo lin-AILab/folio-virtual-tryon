@@ -1,0 +1,69 @@
+.vr .vr-mode .vr-create-bg svg{margin-right:4px}
+.vr .vr-mode .vr-create-bg{display:flex;align-items:center;gap:0;color:var(--wine);background:#f3e8e6;font-weight:600}
+.vr .vr-mode .vr-create-bg[aria-pressed=true],.vr .vr-mode .vr-create-bg[aria-pressed=true]:hover{background:var(--wine);color:white}
+.vr .vr-mode .vr-create-bg:hover{background:#ecdbd9}
+.vr-three.scene-four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@container (max-width:480px){
+ .vr .vr-stage .vr-settings{left:2%;right:2%}
+ .vr .vr-stage .vr-mode{gap:0;padding:3px}
+ .vr .vr-stage .vr-settings .vr-mode button{padding-inline:clamp(4px,1.65cqw,8px);font-size:12px}
+}
+@container (max-width:360px){
+ .vr .vr-stage .vr-settings .vr-mode button{padding-inline:1.35cqw;font-size:11px}
+ .vr .vr-stage .vr-create-bg svg{display:none}
+}
+@container (max-width:313px){
+ .vr .vr-stage .vr-settings .vr-mode button{padding-inline:1cqw;font-size:10.5px}
+ }
+@container (max-width:292px){
+ .vr .vr-stage .vr-create-bg span{display:none}
+}
+.scene-lab{margin:auto;padding:0;width:min(510px,94vw);max-width:94vw;max-height:92svh;overscroll-behavior:contain;background:#fffefa;color:var(--ink);box-shadow:0 14px 70px #231a1436;border:0;border-radius:22px}
+.scene-lab::backdrop{background:#1d151167;backdrop-filter:blur(6px)}
+.scene-lab form{padding:23px 28px 26px}
+.scene-bar,.scene-row,.scene-route>div,.scene-footer,.scene-examples,#scene-privacy{display:flex;align-items:center;gap:8px}
+.scene-bar,.scene-row{justify-content:space-between}
+.scene-bar{font:12px Georgia,"Microsoft YaHei",sans-serif;letter-spacing:2px;color:#795450}
+.scene-bar button{display:grid;place-items:center;background:#f4f0ea;width:32px;height:32px;border-radius:50%}
+.scene-lab h2{font:600 26px/1.35 var(--serif);margin:6px 0 18px}
+.scene-row{font-size:14px;color:#372d28}
+.scene-row label{font-weight:600}
+.scene-row small{font-size:12px;color:#837a70}
+.scene-lab textarea{display:block;padding:11px 13px;width:100%;background:#fff;border-radius:10px;font-size:14px;line-height:1.65;margin:7px 0 10px;resize:vertical;max-height:32svh}
+.scene-lab textarea:focus{outline:1px solid var(--wine);border-color:transparent}
+.scene-examples{gap:7px;flex-wrap:wrap}
+.scene-examples button{font-size:12px;background:#f4f0eb;border-radius:30px;padding:5px 12px}
+.scene-examples button[aria-pressed=true],.scene-examples button:hover{color:var(--wine);background:#f1e5e3}
+.scene-route{background:#f5f2ed;border-radius:12px;margin-top:16px;padding:11px 14px;font-size:13px;display:grid;gap:5px}
+.scene-route>div{align-items:baseline;justify-content:space-between}
+.scene-route span{color:#77695f;white-space:nowrap}
+.scene-route bdi,.scene-route strong{overflow-wrap:anywhere;text-align:right;line-height:1.4}
+.scene-route bdi{font-size:12.5px}
+#scene-privacy{font-size:12px;color:#6c6157;align-items:flex-start;line-height:1.7;margin-top:14px}
+#scene-privacy svg{margin-top:2px}
+.scene-lab [data-scene-status]{font-size:13px;line-height:1.65;margin:5px 0 15px;overflow-wrap:anywhere}
+.scene-alert{color:var(--wine)}
+.scene-progress{height:3px;background:linear-gradient(90deg,#e6dacf 20%,#99544f,#e6dacf 80%);background-size:200% 100%;margin:-2px 0 14px;animation:scene-slide 1.5s linear infinite}
+@keyframes scene-slide{to{background-position:200% 0}}
+@media(prefers-reduced-motion:reduce){.scene-progress{animation:none}}
+.scene-footer button,.scene-footer a{font-size:14px;border-radius:10px;flex:1;padding:12px 4px;text-align:center;background:var(--ink);color:white}
+.scene-footer [data-scene-back]{background:#f0ede8;color:var(--ink)}
+.scene-footer a svg{vertical-align:middle}
+.scene-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:8px 0 15px}
+.scene-cards button{border-radius:8px;overflow:hidden}
+.scene-cards img{width:100%;aspect-ratio:1.25;object-fit:cover}
+.scene-cards button[aria-pressed=true]{outline:2px solid var(--wine);outline-offset:2px}
+@media(max-width:720px){
+ .vr-three.scene-four{grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,37svh);margin:14px auto;gap:9px}
+ .vr-three.scene-four button span{margin-top:3px}
+}
+@media(max-width:480px){
+ .scene-lab form{padding:14px 17px 19px}
+ .scene-lab h2{font-size:24px;margin:3px 0 13px}
+ .scene-examples{gap:5px}
+ .scene-examples button{padding:5px 8px;font-size:11px}
+ .scene-lab textarea{font-size:16px;line-height:1.5}
+ .scene-footer button,.scene-footer a{font-size:13px}
+ .scene-cards{gap:6px}
+}
+
